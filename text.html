@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>你该叫我什么？🤔</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg1:#F7F8FF;
+    --bg2:#FFF6FB;
+    --purple:#5B4BFF;
+    --pink:#FF5DA2;
+    --yellow:#FFD84D;
+    --mint:#48D6B2;
+    --text:#222A45;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Noto Sans SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(145deg,var(--bg1),var(--bg2));
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+.card{
+
+    width:100%;
+    max-width:420px;
+
+    background:#fff;
+
+    border-radius:28px;
+
+    padding:32px 24px;
+
+    text-align:center;
+
+    box-shadow:
+    0 20px 45px rgba(91,75,255,.12);
+
+    position:relative;
+
+}
+
+.sticker{
+
+    position:absolute;
+
+    top:-12px;
+
+    right:-10px;
+
+    background:var(--yellow);
+
+    color:#333;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    padding:8px 12px;
+
+    border-radius:999px;
+
+    transform:rotate(12deg);
+
+    box-shadow:0 6px 15px rgba(0,0,0,.12);
+
+}
+
+.duck{
+
+    font-size:56px;
+
+    margin-bottom:10px;
+
+    animation:float 2.5s ease-in-out infinite;
+
+}
+
+h1{
+
+    color:var(--text);
+
+    font-size:2rem;
+
+    font-weight:800;
+
+}
+
+.tip{
+
+    color:#666;
+
+    margin-top:8px;
+
+    margin-bottom:28px;
+
+    font-size:.95rem;
+
+}
+
+.options{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.option{
+
+    border:none;
+
+    background:#fff;
+
+    border:3px solid #ECECFF;
+
+    border-radius:18px;
+
+    padding:16px;
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.option:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--purple);
+
+    background:#F5F4FF;
+
+}
+
+.option:active{
+
+    transform:scale(.95);
+
+}
+
+#result{
+
+    margin-top:28px;
+
+    min-height:42px;
+
+    font-size:1.45rem;
+
+    font-weight:800;
+
+    color:var(--pink);
+
+    opacity:0;
+
+}
+
+.show{
+
+    animation:pop .45s;
+
+    opacity:1!important;
+
+}
+
+.shakeText{
+
+    animation:shakeText .45s;
+
+}
+
+.shakeScreen{
+
+    animation:shakeScreen .35s;
+
+}
+
+@keyframes pop{
+
+0%{
+
+opacity:0;
+transform:scale(.6);
+
+}
+
+60%{
+
+opacity:1;
+transform:scale(1.15);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+@keyframes float{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-8px);
+
+}
+
+}
+
+@keyframes shakeText{
+
+0%,100%{
+
+transform:translateX(0);
+
+}
+
+20%{
+
+transform:translateX(-8px);
+
+}
+
+40%{
+
+transform:translateX(8px);
+
+}
+
+60%{
+
+transform:translateX(-6px);
+
+}
+
+80%{
+
+transform:translateX(6px);
+
+}
+
+}
+
+@keyframes shakeScreen{
+
+0%,100%{
+
+transform:translateX(0);
+
+}
+
+20%{
+
+transform:translateX(-8px);
+
+}
+
+40%{
+
+transform:translateX(8px);
+
+}
+
+60%{
+
+transform:translateX(-6px);
+
+}
+
+80%{
+
+transform:translateX(6px);
+
+}
+
+}
+
+.footer{
+
+    margin-top:24px;
+
+    color:#888;
+
+    font-size:.82rem;
+
+}
+
+.egg{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:var(--purple);
+
+    color:#fff;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 20px rgba(91,75,255,.35);
+
+}
+
+@media(max-width:480px){
+
+.card{
+
+padding:26px 18px;
+
+}
+
+h1{
+
+font-size:1.75rem;
+
+}
+
+.option{
+
+font-size:1rem;
+
+padding:15px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+    <div class="sticker">套路预警 😂</div>
+
+    <div class="duck">🦆</div>
+
+    <h1>你该叫我什么？</h1>
+
+    <div class="tip">猜对了有奖励（并没有）</div>
+
+    <div class="options">
+        <button class="option" data-answer="哥哥">👦 哥哥</button>
+        <button class="option" data-answer="叔叔">🧔 叔叔</button>
+        <button class="option" data-answer="妈妈">👩 妈妈</button>
+    </div>
+
+    <div id="result">🦆 等你回答……</div>
+
+    <div class="footer">
+        别急，答案其实很简单 😉
+    </div>
+
+</div>
+
+<button class="egg" id="egg">👀</button>
+
+<script>
+
+const result = document.getElementById("result");
+const card = document.getElementById("card");
+const buttons = document.querySelectorAll(".option");
+
+function showResult(text, emoji, effect = ""){
+
+    result.className = "";
+    void result.offsetWidth;
+
+    result.innerHTML = emoji + " " + text;
+
+    if(effect){
+        result.classList.add(effect);
+    }
+
+    result.classList.add("show");
+}
+
+buttons.forEach(btn=>{
+
+    btn.onclick = ()=>{
+
+        const value = btn.dataset.answer;
+
+        if(value==="哥哥"){
+
+            showResult("太小了！","😏");
+
+        }
+
+        else if(value==="叔叔"){
+
+            showResult("太老了！","😂","shakeText");
+
+        }
+
+        else{
+
+            card.classList.add("shakeScreen");
+
+            showResult("性别不对！","🙃");
+
+            setTimeout(()=>{
+                card.classList.remove("shakeScreen");
+            },350);
+
+            setTimeout(()=>{
+                alert("🤨 仔细想想应该叫我什么");
+            },800);
+
+        }
+
+    };
+
+});
+
+let clickCount = 0;
+
+document.getElementById("egg").onclick = ()=>{
+
+    clickCount++;
+
+    if(clickCount>=5){
+
+        alert("🤣 原来你是真的不会叫啊！");
+
+        clickCount = 0;
+
+    }
+
+};
+
+</script>
+
+</body>
+
+</html>
